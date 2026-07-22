@@ -149,7 +149,7 @@ knitr_json_engine <- function() {
     out <- if (options$eval && knitr::is_html_output(excludes = "markdown")) {
       label <- gsub("[^a-zA-Z0-9_.]", "_", options$label)
       code <- paste(options$code, collapse = "\n")
-      if (substring(code, 1) == '"') {
+      if (substr(code, 1, 1) == '"') {
         code <- glue("JSON.parse({code})")
       }
       view_json <- options$json_view %||% TRUE

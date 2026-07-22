@@ -1157,7 +1157,7 @@ create_project_zip <- function(
 
 default_example_value <- function(x, default = NULL, single = FALSE) {
   xn <- substitute(x)
-  x <- if (is.null(x) || x == "") default else x
+  x <- if (is.null(x) || all(x == "")) default else x
   if (is.null(x)) return(x)
   if (single && (length(x) > 1 || any(grepl("\n", x)))) {
     warning("`", xn, "` was coerced to a single line", call. = FALSE)
@@ -1216,7 +1216,7 @@ create_example_rmd <- function(
   if (identical(mode$document, "html")) {
     md_text <- paste("<div><!--for pandoc-->", md_text, "</div><!--for pandoc-->", sep = "\n")
   }
-  if (!grepl("\n$", md_text)) paste0(md_text, "\n")
+  if (!grepl("\n$", md_text)) md_text <- paste0(md_text, "\n")
   md <- glue("
     ---
     {yaml::as.yaml(yaml_header)}
